@@ -1,0 +1,75 @@
+<h2>Expense Tracker</h2>
+
+<form (ngSubmit)="addTransaction()" class="form">
+  <input
+    type="number"
+    placeholder="Amount"
+    [(ngModel)]="newTransaction.amount"
+    name="amount"
+    required
+  >
+
+  <input
+    type="text"
+    placeholder="Category"
+    [(ngModel)]="newTransaction.category"
+    name="category"
+    required
+  >
+
+  <input
+    type="date"
+    [(ngModel)]="newTransaction.date"
+    name="date"
+    required
+  >
+
+  <input
+    type="text"
+    placeholder="Notes"
+    [(ngModel)]="newTransaction.notes"
+    name="notes"
+  >
+
+  <select [(ngModel)]="newTransaction.type" name="type">
+    <option value="expense">Expense</option>
+    <option value="income">Income</option>
+  </select>
+
+  <button type="submit">Add</button>
+</form>
+
+<hr>
+
+<h3>Search & Filters</h3>
+
+<div class="form">
+  <input
+    type="text"
+    placeholder="Filter by category"
+    [(ngModel)]="filterCategory"
+    name="filterCategory"
+    (input)="applyFilters()"
+  >
+
+  <select
+    [(ngModel)]="filterType"
+    name="filterType"
+    (change)="applyFilters()"
+  >
+    <option value="">All Types</option>
+    <option value="expense">Expense</option>
+    <option value="income">Income</option>
+  </select>
+</div>
+
+<hr>
+
+<ul class="list">
+  <li *ngFor="let t of filteredTransactions">
+    <span>
+      <strong>{{ t.amount }}</strong> - {{ t.category }} ({{ t.type }})
+    </span>
+    <button (click)="deleteTransaction(t.id!)">Delete</button>
+  </li>
+</ul>
